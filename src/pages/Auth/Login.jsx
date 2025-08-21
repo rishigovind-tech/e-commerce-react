@@ -2,12 +2,18 @@ import React, { useState } from "react";
 import { User, Mail, Lock } from "lucide-react";
 import loginImage from "../../assets/loginmain.jpg";
 import Loading from "../../components/Loading";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { setIsAuthenticated } = useAuth();
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -24,7 +30,8 @@ const Login = () => {
       setLoading(false);
 
       if (email === "admin@example.com" && password === "admin123") {
-        alert("Login successful! (Implement redirect or auth logic)");
+        setIsAuthenticated(true);
+        navigate("/admin");
       } else {
         setError("Invalid email or password.");
       }
@@ -42,7 +49,6 @@ const Login = () => {
             <div className="w-full sm:w-8/12 md:w-6/12 lg:w-5/12 xl:w-4/12">
               <div className=" bg-white/30 backdrop-blur-md  rounded-4xl shadow-xl border-none">
                 <div className="p-4 sm:p-5">
-                 
                   <div className="text-center mb-4">
                     <div className="inline-flex items-center justify-center rounded-full mb-3 border border-gray-300 w-20 h-20 bg-white/30 backdrop-blur-md ">
                       <User className="text-black w-8 h-8 z-20" />
@@ -55,9 +61,7 @@ const Login = () => {
                     </p>
                   </div>
 
-               
                   <form onSubmit={handleSubmit}>
-                   
                     <div className="mb-3">
                       <label
                         htmlFor="email"
@@ -82,7 +86,6 @@ const Login = () => {
                       </div>
                     </div>
 
-                   
                     <div className="mb-4">
                       <label
                         htmlFor="password"
@@ -107,7 +110,6 @@ const Login = () => {
                       </div>
                     </div>
 
-               
                     {error && (
                       <div
                         className="flex items-center p-3 mb-4 text-sm text-red-700 bg-red-100 rounded-lg"
@@ -118,7 +120,6 @@ const Login = () => {
                       </div>
                     )}
 
-                   
                     <button
                       type="submit"
                       className="w-full py-3 px-4 mb-4 text-lg font-semibold text-black border border-gray-300 bg-white/30 backdrop-blur-md rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"

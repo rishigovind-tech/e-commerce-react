@@ -1,0 +1,48 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "iPhone 15",
+      "image": "/products/iphone14.jpg",
+      "price": 75000,
+      "categoryId": 1,
+      "offerId": 1,
+      "category": "Electronics",
+      "offer": "Discount on Smart Phone (20% off)"
+    },
+    {
+      "id": "e637",
+      "name": "IFB Senator MXS Fully Automatic Front Load Washing Machine",
+      "price": "25000",
+      "category": "Home Appliances",
+      "offer": "Discount on Home Appliances (30% off)",
+      "image": "/products/washingmachine.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Electronics",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Clothing"
+    },
+    {
+      "id": "23ae",
+      "name": "Home Appliances"
+    }
+  ],
+  "offers": [
+    {
+      "id": "2ca3",
+      "title": "Discount on Smart Phone",
+      "discount": "20"
+    },
+    {
+      "id": "2b1d",
+      "title": "Discount on Home Appliances",
+      "discount": "30"
+    }
+  ]
+}
